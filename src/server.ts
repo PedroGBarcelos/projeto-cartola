@@ -5,7 +5,7 @@ import path from "node:path";
 import { gerarRankingLiga } from "./liga";
 import { gerarTop5, type Resultado } from "./top5";
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT ?? 3001);
 const TTL = 10 * 60 * 1000;
 const cache = new Map<number, { em: number; dados: Resultado }>();
@@ -55,4 +55,6 @@ if (existsSync(dist)) {
   app.get("*", (_req, res) => res.sendFile(path.join(dist, "index.html")));
 }
 
-app.listen(PORT, () => console.log(`API em http://localhost:${PORT}/api/top5`));
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => console.log(`API em http://localhost:${PORT}/api/top5`));
+}

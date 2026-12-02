@@ -49,6 +49,10 @@ npm run serve
 
 O servidor Express serve a interface compilada em `web/dist` quando essa pasta existe. A porta padrão da API é `3001`; para alterá-la, defina a variável de ambiente `PORT`.
 
+### Deploy na Vercel
+
+Mantenha o **Root Directory** como `./`. O `vercel.json` aponta os arquivos estáticos para `web/dist`, e `api/[...path].ts` publica as rotas Express em `/api/*` como função da Vercel. Faça um novo deploy após enviar as alterações.
+
 ## Linha de comando
 
 Para gerar os rankings das últimas 10 rodadas e salvá-los em `top5.json`:
