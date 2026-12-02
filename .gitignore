@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+top5.json
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

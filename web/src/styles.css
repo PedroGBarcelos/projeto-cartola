@@ -1,0 +1,55 @@
+:root { color-scheme: dark; --bg:#0f1713; --card:#17231d; --line:#264034; --txt:#e8f3ec; --mut:#8fa99a; --acc:#f5b301; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1200px; margin:0 auto; padding:24px 16px 48px; }
+h1 { margin:0; font-size:1.6rem; }
+.sub { color:var(--mut); margin:4px 0 16px; }
+.controles { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:20px; }
+select, button { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:inherit; cursor:pointer; }
+label { display:flex; gap:8px; align-items:center; color:var(--mut); }
+.abas { display:flex; flex-wrap:wrap; gap:6px; }
+button.ativa { background:var(--acc); color:#1b1500; border-color:var(--acc); font-weight:600; }
+.card[data-grupo="Goleiros"], .abas button[data-grupo="Goleiros"] { --grupo-cor:#ff8a80; }
+.card[data-grupo="Zagueiros"], .abas button[data-grupo="Zagueiros"] { --grupo-cor:#fffb00; }
+.card[data-grupo="Meias"], .abas button[data-grupo="Meias"] { --grupo-cor:#00ff4c; }
+.card[data-grupo="Atacantes"], .abas button[data-grupo="Atacantes"] { --grupo-cor:#ff1e00; }
+.card[data-grupo="Técnicos"], .abas button[data-grupo="Técnicos"] { --grupo-cor:#ff9000; }
+.abas button.ativa[data-grupo] { background:var(--grupo-cor,var(--acc)); color:#111; border-color:var(--grupo-cor,var(--acc)); }
+.grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; overflow-x:auto; }
+.card[data-grupo] { border-top:2px solid var(--grupo-cor,var(--line)); }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.card h2 span { color:var(--grupo-cor,var(--acc)); margin-right:4px; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th { text-align:left; color:var(--mut); font-weight:500; padding:4px 6px; }
+td { padding:6px; border-top:1px solid var(--line); }
+td small { color:var(--mut); margin-left:4px; }
+td.destaque { color:var(--grupo-cor,var(--acc)); font-weight:700; }
+.liga-pagina > header > button { margin-bottom:16px; }
+.liga-pagina .controles { margin-top:16px; }
+.liga-tabela { max-width:760px; }
+.liga-tabela th:first-child, .liga-tabela td:first-child { width:48px; }
+.liga-tabela th:nth-child(3), .liga-tabela td:nth-child(3) { text-align:right; }
+.liga-tabela th:last-child, .liga-tabela td:last-child { width:88px; text-align:right; }
+.liga-tabela tr.primeiros-geral { background:rgba(0,128,255,.2); }
+.liga-tabela tr.primeiros-geral td:first-child { border-left:3px solid #1687ff; }
+.liga-tabela tr.primeiros-geral td.destaque { color:#74b9ff; }
+.liga-tabela tr.ultimos-colocados { background:rgba(255,30,0,.18); }
+.liga-tabela tr.ultimos-colocados td:first-child { border-left:3px solid #ff1e00; }
+.liga-tabela th.diferenca-header, .liga-tabela td.diferenca-pontos {
+  width:48px;
+  padding-left:2px;
+  padding-right:8px;
+  border-left:0;
+  color:var(--mut);
+  font-size:.78rem;
+  font-weight:500;
+  text-align:right;
+  white-space:nowrap;
+}
+.movimento-posicao { margin-left:8px; font-size:.8rem; font-weight:700; }
+.movimento-posicao.subiu { color:#00c853; }
+.movimento-posicao.desceu { color:#ff5252; }
+.perfil-botao { padding:5px 10px; font-size:.85rem; }
+.perfil-botao:disabled { opacity:.55; cursor:not-allowed; }
+.aviso { color:var(--mut); } .erro { color:#ff8a80; } .vazio { color:var(--mut); margin:0; }
